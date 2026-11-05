@@ -36,349 +36,302 @@
   .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
   .summary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
   .summary-card { background: #f8fafc; border-radius: 10px; padding: 16px; text-align: center; border: 1px solid #e2e8f0; }
-  .summary-card .label { font-size: 0.72rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
-  .summary-card .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
-  .blue { color: #2563eb; }
-  .green { color: #059669; }
-  .orange { color: #ea580c; }
-  .red { color: #dc2626; }
-  .section-title { font-size: 1.1rem; font-weight: 600; margin: 28px 0 14px; color: #0f172a; }
+  .summary-card .label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+  .summary-card .value { font-size: 1.5rem; font-weight: 700; color: #2563eb; margin-top: 4px; }
+  .charts-row canvas { max-height: 380px; }
 </style>
 </head>
 <body>
-
 <h1>Rare Earth Element Prices</h1>
-<p class="subtitle">Export/Delivered Prices vs. China Domestic Ex-Works Prices (converted at 1 USD = 6.7 CNY) - Week of September 30, 2026</p>
+<p class="subtitle">Export/Delivered Prices vs. China Domestic Ex-Works Prices (converted at 1 USD = 6.67 CNY) - Week of October 30, 2026</p>
 
 <div class="summary-row" id="summaryRow"></div>
-
-<div class="tabs" id="elementTabs"></div>
-
-<div class="charts-row">
-  <div class="chart-container">
-    <h3 id="exportChartTitle">Export / International Prices (USD)</h3>
-    <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Low</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div> High</div>
-    </div>
-    <div class="chart-wrapper"><canvas id="exportChart"></canvas></div>
-  </div>
-  <div class="chart-container">
-    <h3 id="domesticChartTitle">China Domestic Ex-Works Prices (USD)</h3>
-    <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div> Low</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div> High</div>
-    </div>
-    <div class="chart-wrapper"><canvas id="domesticChart"></canvas></div>
-  </div>
+<div class="tabs" id="tabBar"></div>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Export/Delivered</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div> China Domestic</div>
 </div>
-
-<h2 class="section-title">Detailed Comparison Tables</h2>
+<div class="charts-row">
+  <div class="chart-container"><h3 id="expTitle"></h3><div class="chart-wrapper"><canvas id="expChart"></canvas></div></div>
+  <div class="chart-container"><h3 id="domTitle"></h3><div class="chart-wrapper"><canvas id="domChart"></canvas></div></div>
+</div>
+<h2 style="font-size:1.1rem;margin-bottom:16px;color:#0f172a">Detailed Comparison Tables</h2>
 <div class="grid" id="tableGrid"></div>
 
 <script>
 const data = {
   "Cerium": {
     export: [
-      { market: "Carbonate min 45% REO fob China", unit: "$/kg", low: 0.92, high: 1.02, change: "nc" },
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 6, high: 6.5, change: "nc" },
-      { market: "Metal min 99.9% C 0.03% max fob China", unit: "$/kg", low: 7.3, high: 7.5, change: "nc" },
-      { market: "Oxide 99.5-99.9% fob China", unit: "$/t", low: 2600, high: 2750, change: "nc" },
-      { market: "Oxide 99.5-99.9% cif Europe", unit: "$/kg", low: 2.7, high: 3.05, change: "nc" }
+      {market:"Carbonate min 45% REO fob China",unit:"$/kg",low:0.92,high:1.02,change:"nc"},
+      {market:"Metal min 99.9% C 0.03% max fob China",unit:"$/kg",low:7.3,high:7.5,change:"nc"},
+      {market:"Metal min 99% fob China",unit:"$/kg",low:5.8,high:6.3,change:"nc"},
+      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:2600,high:2750,change:"nc"},
+      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:3.1,high:3.5,change:"+0.050"},
     ],
     domestic: [
-      { market: "Oxide 99.5-99.9% ex-works", unit: "$/t", low: 2209, high: 2284, change: "nc" }
-    ]
+      {market:"Carbonate min 45% REO ex-works",unit:"$/t",low:900,high:975,change:"nc"},
+      {market:"Metal min 99.9% C 0.03% max ex-works",unit:"$/t",low:6597,high:7046,change:"nc"},
+      {market:"Metal min 99% ex-works",unit:"$/t",low:4198,high:4348,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:2024,high:2099,change:"nc"},
+    ],
   },
   "Dysprosium": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 320, high: 340, change: "nc" },
-      { market: "Oxide min 99.5% fob China", unit: "$/kg", low: 260, high: 280, change: "nc" },
-      { market: "Oxide min 99.5% cif Europe", unit: "$/kg", low: 3000, high: 4000, change: "nc" },
-      { market: "Oxide min 99.5% ddp US", unit: "$/kg", low: 3000, high: 4000, change: "+1000.000" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:320,high:340,change:"nc"},
+      {market:"Oxide min 99.5% fob China",unit:"$/kg",low:260,high:280,change:"nc"},
+      {market:"Oxide min 99.5% cif Europe",unit:"$/kg",low:4000,high:4500,change:"+250.000"},
+      {market:"Oxide min 99.5% ddp US",unit:"$/kg",low:3500,high:4500,change:"+500.000"},
     ],
     domestic: [
-      { market: "Metal min 99% ex-works", unit: "$/kg", low: 264.2, high: 265.7, change: "nc" },
-      { market: "Oxide min 99.5% ex-works", unit: "$/kg", low: 211.9, high: 213.4, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/kg",low:266.1,high:269.1,change:"+0.7"},
+      {market:"Oxide min 99.5% ex-works",unit:"$/kg",low:214.4,high:215.9,change:"nc"},
+    ],
   },
   "Europium": {
     export: [
-      { market: "Metal min 99.9% fob China", unit: "$/kg", low: 270, high: 280, change: "nc" },
-      { market: "Oxide min 99.99% fob China", unit: "$/kg", low: 32, high: 42, change: "+2.000" }
+      {market:"Metal min 99.9% fob China",unit:"$/kg",low:270,high:280,change:"nc"},
+      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:32,high:42,change:"nc"},
     ],
     domestic: [
-      { market: "Oxide min 99.99% ex-works", unit: "$/kg", low: 28.4, high: 29.9, change: "nc" }
-    ]
+      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:28.5,high:30.0,change:"nc"},
+    ],
   },
   "Erbium": {
     export: [
-      { market: "Oxide min 99.5% cif Europe", unit: "$/kg", low: 135, high: 160, change: "nc" }
+      {market:"Oxide min 99.5% cif Europe",unit:"$/kg",low:140,high:150,change:"nc"},
     ],
     domestic: [
-      { market: "Oxide min 99.5% ex-works", unit: "$/t", low: 100000, high: 102985, change: "nc" }
-    ]
+      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:104948,high:107946,change:"-1499"},
+    ],
   },
   "Ferro-dysprosium": {
     export: [
-      { market: "min 80% Dy fob China", unit: "$/kg", low: 255, high: 275, change: "nc" }
+      {market:"min 80% Dy fob China",unit:"$/kg",low:255,high:275,change:"nc"},
     ],
     domestic: [
-      { market: "min 80% Dy ex-works", unit: "$/kg", low: 204.5, high: 206, change: "nc" }
-    ]
+      {market:"min 80% Dy ex-works",unit:"$/kg",low:206.1,high:209.1,change:"+0.7"},
+    ],
   },
   "Ferro-gadolinium": {
     export: [
     ],
     domestic: [
-      { market: "min 75% Gd ex-works", unit: "$/t", low: 27015, high: 27463, change: "nc" }
-    ]
+      {market:"min 75% Gd ex-works",unit:"$/t",low:24888,high:25337,change:"nc"},
+    ],
   },
   "Gadolinium": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 110, high: 140, change: "nc" },
-      { market: "Oxide min 99.99% fob China", unit: "$/t", low: 90000, high: 110000, change: "nc" },
-      { market: "Oxide min 99.999% fob China", unit: "$/t", low: 110000, high: 130000, change: "nc" },
-      { market: "Oxide 99.99-99.999% cif Europe", unit: "$/kg", low: 1900, high: 2700, change: "nc" },
-      { market: "Oxide 99.99-99.999% ddp US", unit: "$/kg", low: 1900, high: 2300, change: "nc" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:110,high:140,change:"nc"},
+      {market:"Oxide min 99.99% fob China",unit:"$/t",low:90000,high:110000,change:"nc"},
+      {market:"Oxide min 99.999% fob China",unit:"$/t",low:120000,high:140000,change:"nc"},
+      {market:"Oxide 99.99-99.999% cif Europe",unit:"$/kg",low:2900,high:3100,change:"+300.000"},
+      {market:"Oxide 99.99-99.999% ddp US",unit:"$/kg",low:2900,high:3100,change:"+500.000"},
     ],
     domestic: [
-      { market: "Metal min 99% ex-works", unit: "$/t", low: 50000, high: 52985, change: "nc" },
-      { market: "Oxide 99.5-99.9% ex-works", unit: "$/t", low: 28358, high: 28806, change: "nc" },
-      { market: "Oxide min 99.99% ex-works", unit: "$/t", low: 31343, high: 32836, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/t",low:44978,high:47976,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:25787,high:26087,change:"nc"},
+      {market:"Oxide min 99.99% ex-works",unit:"$/t",low:30435,high:31934,change:"nc"},
+    ],
   },
   "Holmium": {
     export: [
-      { market: "Oxide min 99.5% fob China", unit: "$/t", low: 110000, high: 125000, change: "nc" }
+      {market:"Oxide min 99.5% fob China",unit:"$/t",low:110000,high:130000,change:"nc"},
     ],
     domestic: [
-      { market: "Oxide min 99.5% ex-works", unit: "$/t", low: 95224, high: 95821, change: "nc" }
-    ]
+      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:98351,high:99100,change:"nc"},
+    ],
   },
   "Lanthanum": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 5, high: 5.3, change: "nc" },
-      { market: "Metal min 99.9% C 0.03% max fob China", unit: "$/kg", low: 6.9, high: 7.1, change: "nc" },
-      { market: "Oxide 99.5-99.9% fob China", unit: "$/t", low: 1150, high: 1250, change: "nc" },
-      { market: "Oxide min 99.999% fob China", unit: "$/kg", low: 10, high: 13, change: "nc" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:5.0,high:5.3,change:"nc"},
+      {market:"Metal min 99.9% C 0.03% max fob China",unit:"$/kg",low:6.9,high:7.1,change:"nc"},
+      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:1150,high:1250,change:"nc"},
+      {market:"Oxide min 99.999% fob China",unit:"$/kg",low:10,high:13,change:"nc"},
     ],
     domestic: [
-      { market: "Oxide min 99.999% ex-works", unit: "$/t", low: 6716, high: 7463, change: "nc" },
-      { market: "Oxide 99.5-99.9% ex-works", unit: "$/t", low: 851, high: 925, change: "nc" },
-      { market: "Ce chloride min 45% REO ex-works", unit: "$/t", low: 373, high: 448, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/t",low:3598,high:3898,change:"nc"},
+      {market:"Metal min 99.9% C 0.03% max ex-works",unit:"$/t",low:6147,high:6447,change:"nc"},
+      {market:"Oxide min 99.999% ex-works",unit:"$/t",low:6597,high:7196,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:855,high:930,change:"nc"},
+      {market:"Ce chloride min 45% REO ex-works",unit:"$/t",low:375,high:450,change:"nc"},
+    ],
   },
   "Lutetium": {
     export: [
-      { market: "Oxide min 99.99% fob China", unit: "$/kg", low: 1050, high: 1200, change: "nc" }
+      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:1050,high:1200,change:"nc"},
     ],
     domestic: [
-    ]
+      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:779.6,high:809.6,change:"nc"},
+    ],
   },
   "Mischmetal": {
     export: [
-      { market: "35% La 65% Ce fob China", unit: "$/kg", low: 5.5, high: 5.8, change: "nc" },
-      { market: "Low Zn and Mg fob China", unit: "$/kg", low: 24.5, high: 27.5, change: "nc" }
+      {market:"35% La 65% Ce fob China",unit:"$/kg",low:5.5,high:5.8,change:"nc"},
+      {market:"Low Zn and Mg fob China",unit:"$/kg",low:24.5,high:27.5,change:"nc"},
     ],
     domestic: [
-      { market: "35% La 65% Ce ex-works", unit: "$/t", low: 4030, high: 4179, change: "nc" },
-      { market: "Low Zn and Mg ex-works", unit: "$/t", low: 25373, high: 28358, change: "nc" }
-    ]
+      {market:"35% La 65% Ce ex-works",unit:"$/t",low:4048,high:4198,change:"nc"},
+      {market:"Low Zn and Mg ex-works",unit:"$/t",low:25487,high:28486,change:"nc"},
+    ],
   },
   "Neodymium": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 146.5, high: 149.5, change: "nc" },
-      { market: "Oxide 99.5-99.9% fob China", unit: "$/t", low: 119500, high: 122500, change: "nc" },
-      { market: "Metal 99% cif Europe", unit: "$/kg", low: 146, high: 157, change: "nc" },
-      { market: "Oxide 99.5-99.9% cif Europe", unit: "$/kg", low: 120, high: 125, change: "nc" },
-      { market: "Oxide 99.5-99.9% ddp US", unit: "$/kg", low: 120, high: 125, change: "-2.500" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:145,high:148,change:"nc"},
+      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:118000,high:121000,change:"nc"},
+      {market:"Metal 99% cif Europe",unit:"$/kg",low:146,high:150,change:"-3.500"},
+      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:110,high:125,change:"nc"},
+      {market:"Oxide 99.5-99.9% ddp US",unit:"$/kg",low:115,high:125,change:"nc"},
     ],
     domestic: [
-      { market: "Metal min 99% ex-works", unit: "$/t", low: 141791, high: 142537, change: "nc" },
-      { market: "Oxide 99.5-99.9% ex-works", unit: "$/t", low: 114179, high: 114925, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/t",low:138681,high:139430,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:112144,high:112744,change:"nc"},
+    ],
   },
   "Praseodymium": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 155.5, high: 158.5, change: "nc" },
-      { market: "Oxide 99.5-99.9% fob China", unit: "$/t", low: 120500, high: 123500, change: "nc" },
-      { market: "Oxide 99.5-99.9% cif Europe", unit: "$/kg", low: 115, high: 125, change: "nc" },
-      { market: "Oxide 99.5-99.9% ddp US", unit: "$/kg", low: 115, high: 120, change: "-7.500" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:153,high:156,change:"nc"},
+      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:119000,high:122000,change:"nc"},
+      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:110,high:125,change:"nc"},
+      {market:"Oxide 99.5-99.9% ddp US",unit:"$/kg",low:113,high:120,change:"nc"},
     ],
     domestic: [
-      { market: "Metal min 99% ex-works", unit: "$/t", low: 150746, high: 151493, change: "nc" },
-      { market: "Oxide 99.5-99.9% ex-works", unit: "$/t", low: 114925, high: 115672, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/t",low:146927,high:148426,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:112894,high:113643,change:"nc"},
+    ],
   },
   "PrNd": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 133.5, high: 135.5, change: "nc" },
-      { market: "Oxide min 99% fob China", unit: "$/t", low: 111000, high: 113000, change: "nc" },
-      { market: "Oxide min 99% cif Europe", unit: "$/kg", low: 110, high: 120, change: "nc" },
-      { market: "Oxide min 99% ddp US", unit: "$/kg", low: 110, high: 120, change: "+3.500" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:132,high:134,change:"nc"},
+      {market:"Oxide min 99% fob China",unit:"$/t",low:108500,high:110500,change:"-500"},
+      {market:"Oxide min 99% cif Europe",unit:"$/kg",low:110,high:120,change:"nc"},
+      {market:"Oxide min 99% ddp US",unit:"$/kg",low:110,high:120,change:"nc"},
     ],
     domestic: [
-      { market: "Metal min 99% ex-works", unit: "$/t", low: 133134, high: 133881, change: "nc" },
-      { market: "Oxide min 99% ex-works", unit: "$/t", low: 110149, high: 110448, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/t",low:129685,high:130435,change:"nc"},
+      {market:"Oxide min 99% ex-works",unit:"$/t",low:106447,high:106747,change:"-375"},
+    ],
   },
   "Samarium": {
     export: [
-      { market: "Metal min 99% fob China", unit: "$/kg", low: 30, high: 40, change: "nc" },
-      { market: "Oxide min 99.5% fob China", unit: "$/kg", low: 9, high: 11, change: "nc" }
+      {market:"Metal min 99% fob China",unit:"$/kg",low:30,high:40,change:"nc"},
+      {market:"Oxide min 99.5% fob China",unit:"$/kg",low:13,high:18,change:"nc"},
     ],
     domestic: [
-      { market: "Metal min 99% ex-works", unit: "$/t", low: 12687, high: 13433, change: "nc" },
-      { market: "Oxide min 99.5% ex-works", unit: "$/t", low: 2313, high: 2537, change: "nc" }
-    ]
+      {market:"Metal min 99% ex-works",unit:"$/t",low:12744,high:13493,change:"nc"},
+      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:2324,high:2549,change:"nc"},
+    ],
   },
   "Terbium": {
     export: [
-      { market: "Metal min 99.9% fob China", unit: "$/kg", low: 1510, high: 1540, change: "nc" },
-      { market: "Oxide min 99.99% fob China", unit: "$/kg", low: 1240, high: 1270, change: "nc" },
-      { market: "Oxide min 99.99% cif Europe", unit: "$/kg", low: 6100, high: 7100, change: "nc" },
-      { market: "Oxide min 99.99% ddp US", unit: "$/kg", low: 6000, high: 7000, change: "+1200.000" }
+      {market:"Metal min 99.9% fob China",unit:"$/kg",low:1510,high:1540,change:"nc"},
+      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:1240,high:1270,change:"nc"},
+      {market:"Oxide min 99.99% cif Europe",unit:"$/kg",low:8000,high:9100,change:"+550.0"},
+      {market:"Oxide min 99.99% ddp US",unit:"$/kg",low:8000,high:9000,change:"+950.000"},
     ],
     domestic: [
-      { market: "Metal min 99.9% ex-works", unit: "$/kg", low: 1203, high: 1209, change: "-5.2" },
-      { market: "Oxide min 99.99% ex-works", unit: "$/kg", low: 965.7, high: 970.1, change: "-6.0" }
-    ]
+      {market:"Metal min 99.9% ex-works",unit:"$/kg",low:1169.4,high:1176.9,change:"nc"},
+      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:944.5,high:949,change:"nc"},
+    ],
   },
   "Ytterbium": {
     export: [
-      { market: "Oxide min 99.99% fob China", unit: "$/t", low: 35000, high: 50000, change: "nc" }
+      {market:"Oxide min 99.99% fob China",unit:"$/t",low:45000,high:60000,change:"+6,500.0"},
     ],
     domestic: [
-    ]
+      {market:"Oxide min 99.99% ex-works",unit:"$/t",low:22489,high:29985,change:"+8246"},
+    ],
   },
   "Yttrium": {
     export: [
-      { market: "Metal min 99.9% fob China", unit: "$/kg", low: 61, high: 76, change: "nc" },
-      { market: "Oxide min 99.999% fob China", unit: "$/t", low: 36000, high: 48000, change: "nc" },
-      { market: "Oxide 99.999% cif Europe", unit: "$/kg", low: 1000, high: 1200, change: "+50.000" },
-      { market: "Oxide min 99.999% ddp US", unit: "$/kg", low: 1000, high: 1300, change: "nc" }
+      {market:"Metal min 99.9% fob China",unit:"$/kg",low:61,high:76,change:"nc"},
+      {market:"Oxide min 99.999% fob China",unit:"$/t",low:40000,high:55000,change:"nc"},
+      {market:"Oxide 99.999% cif Europe",unit:"$/kg",low:1000,high:1300,change:"nc"},
+      {market:"Oxide min 99.999% ddp US",unit:"$/kg",low:1000,high:1200,change:"nc"},
     ],
     domestic: [
-      { market: "Oxide min 99.999% ex-works", unit: "$/t", low: 8955, high: 9254, change: "nc" }
-    ]
-  }
+      {market:"Metal min 99.9% ex-works",unit:"$/kg",low:39.7,high:42.7,change:"nc"},
+      {market:"Oxide min 99.999% ex-works",unit:"$/t",low:8996,high:9295,change:"nc"},
+    ],
+  },
 };
 
-const elements = Object.keys(data);
-let activeElement = "Neodymium";
-let exportChartObj = null;
-let domesticChartObj = null;
-
-// Summary stats
-const totalExport = elements.reduce((s, e) => s + data[e].export.length, 0);
-const totalDomestic = elements.reduce((s, e) => s + data[e].domestic.length, 0);
-const changedItems = [];
-elements.forEach(e => {
-  [...data[e].export, ...data[e].domestic].forEach(item => {
-    if (item.change !== "nc") changedItems.push({ element: e, ...item });
-  });
-});
+const elements = ["Cerium", "Dysprosium", "Europium", "Erbium", "Ferro-dysprosium", "Ferro-gadolinium", "Gadolinium", "Holmium", "Lanthanum", "Lutetium", "Mischmetal", "Neodymium", "Praseodymium", "PrNd", "Samarium", "Terbium", "Ytterbium", "Yttrium"];
 
 function renderSummary() {
-  const html = `
-    <div class="summary-card"><div class="label">Elements Tracked</div><div class="value blue">${elements.length}</div></div>
-    <div class="summary-card"><div class="label">Export Price Points</div><div class="value green">${totalExport}</div></div>
-    <div class="summary-card"><div class="label">Domestic Price Points</div><div class="value orange">${totalDomestic}</div></div>
-    <div class="summary-card"><div class="label">Prices w/ Weekly Change</div><div class="value red">${changedItems.length}</div></div>
-  `;
-  document.getElementById("summaryRow").innerHTML = html;
+  let ep=0, dp=0, ch=0;
+  elements.forEach(el => {
+    const d = data[el];
+    ep += d.export.length;
+    dp += d.domestic.length;
+    d.export.concat(d.domestic).forEach(i => { if (i.change !== "nc") ch++; });
+  });
+  document.getElementById("summaryRow").innerHTML = [
+    ["ELEMENTS TRACKED", elements.length],
+    ["EXPORT PRICE POINTS", ep],
+    ["DOMESTIC PRICE POINTS", dp],
+    ["PRICES W/ WEEKLY CHANGE", ch]
+  ].map(([l,v]) => `<div class="summary-card"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
 }
+
+let activeEl = "Neodymium";
+let expChartObj, domChartObj;
 
 function renderTabs() {
-  const container = document.getElementById("elementTabs");
-  container.innerHTML = elements.map(e =>
-    `<div class="tab ${e === activeElement ? 'active' : ''}" onclick="selectElement('${e}')">${e === 'PrNd' ? 'Pr-Nd' : e}</div>`
-  ).join("");
+  const bar = document.getElementById("tabBar");
+  bar.innerHTML = elements.map(el => {
+    const name = el === 'PrNd' ? 'Pr-Nd' : el;
+    return `<div class="tab ${el===activeEl?'active':''}" onclick="switchTab('${el}')">${name}</div>`;
+  }).join("");
 }
 
-function selectElement(el) {
-  activeElement = el;
+function switchTab(el) {
+  activeEl = el;
   renderTabs();
   renderCharts();
 }
 
-function truncLabel(str) {
-  return str.length > 38 ? str.substring(0, 38) + '...' : str;
+function renderCharts() {
+  const el = activeEl;
+  const d = data[el];
+  const name = el === 'PrNd' ? 'Praseodymium-Neodymium' : el;
+
+  if (expChartObj) expChartObj.destroy();
+  if (domChartObj) domChartObj.destroy();
+
+  document.getElementById("expTitle").textContent = name + " - Export Prices (USD)";
+  document.getElementById("domTitle").textContent = name + " - China Domestic Prices (USD)";
+
+  const expLabels = d.export.map(i => i.market);
+  const expUnits = d.export.map(i => i.unit);
+  const domLabels = d.domestic.map(i => i.market);
+  const domUnits = d.domestic.map(i => i.unit);
+
+  const expCtx = document.getElementById("expChart").getContext("2d");
+  expChartObj = makeChart(expCtx, expLabels, d.export, "#3b82f6", "#93c5fd", expUnits);
+  const domCtx = document.getElementById("domChart").getContext("2d");
+  domChartObj = makeChart(domCtx, domLabels, d.domestic, "#f97316", "#fdba74", domUnits);
 }
 
-function renderCharts() {
-  const el = data[activeElement];
-  const displayName = activeElement === 'PrNd' ? 'Praseodymium-Neodymium' : activeElement;
-
-  // --- Export chart (USD) ---
-  const expLabels = el.export.map(i => truncLabel(i.market));
-  const expLow = el.export.map(i => i.low);
-  const expHigh = el.export.map(i => i.high);
-  const expUnits = el.export.map(i => i.unit);
-
-  if (exportChartObj) exportChartObj.destroy();
-  document.getElementById('exportChartTitle').textContent = displayName + ' - Export Prices (USD)';
-
-  exportChartObj = new Chart(document.getElementById("exportChart").getContext("2d"), {
-    type: 'bar',
+function makeChart(ctx, labels, items, c1, c2, units) {
+  return new Chart(ctx, {
+    type: "bar",
     data: {
-      labels: expLabels,
+      labels: labels,
       datasets: [
-        { label: 'Low', data: expLow, backgroundColor: 'rgba(59,130,246,0.7)', borderRadius: 4 },
-        { label: 'High', data: expHigh, backgroundColor: 'rgba(96,165,250,0.5)', borderRadius: 4 }
+        { label: "Low", data: items.map(i => i.low), backgroundColor: c1, borderRadius: 4 },
+        { label: "High", data: items.map(i => i.high), backgroundColor: c2, borderRadius: 4 }
       ]
     },
     options: {
-      indexAxis: 'y',
+      indexAxis: "y",
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { display: false },
+        legend: { position: "top", labels: { usePointStyle: true, boxWidth: 8 } },
         tooltip: {
           callbacks: {
             label: function(ctx) {
-              const unit = expUnits[ctx.dataIndex] || '';
-              return ctx.dataset.label + ': ' + ctx.parsed.x.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + unit;
-            }
-          }
-        }
-      },
-      scales: {
-        x: { ticks: { color: '#64748b', callback: v => '$' + v.toLocaleString() }, grid: { color: '#e2e8f0' } },
-        y: { ticks: { color: '#1e293b', font: { size: 11 } }, grid: { display: false } }
-      }
-    }
-  });
-
-  // --- Domestic chart (USD, converted from CNY at 6.7) --- Week of September 30, 2026
-  const domLabels = el.domestic.map(i => truncLabel(i.market));
-  const domLow = el.domestic.map(i => i.low);
-  const domHigh = el.domestic.map(i => i.high);
-  const domUnits = el.domestic.map(i => i.unit);
-
-  if (domesticChartObj) domesticChartObj.destroy();
-  document.getElementById('domesticChartTitle').textContent = displayName + ' - China Domestic Prices (USD)';
-
-  domesticChartObj = new Chart(document.getElementById("domesticChart").getContext("2d"), {
-    type: 'bar',
-    data: {
-      labels: domLabels,
-      datasets: [
-        { label: 'Low', data: domLow, backgroundColor: 'rgba(249,115,22,0.7)', borderRadius: 4 },
-        { label: 'High', data: domHigh, backgroundColor: 'rgba(251,146,60,0.5)', borderRadius: 4 }
-      ]
-    },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: function(ctx) {
-              const unit = domUnits[ctx.dataIndex] || '';
+              const unit = units[ctx.dataIndex] || '';
               return ctx.dataset.label + ': ' + ctx.parsed.x.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + unit;
             }
           }
