@@ -31,33 +31,29 @@
   .badge-nc { background: #e2e8f0; color: #64748b; }
   .badge-up { background: #d1fae5; color: #065f46; }
   .badge-down { background: #fee2e2; color: #991b1b; }
-  .legend { display: flex; gap: 20px; justify-content: center; margin-bottom: 16px; font-size: 0.8rem; }
-  .legend-item { display: flex; align-items: center; gap: 6px; }
-  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
-  .summary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
-  .summary-card { background: #f8fafc; border-radius: 10px; padding: 16px; text-align: center; border: 1px solid #e2e8f0; }
-  .summary-card .label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
-  .summary-card .value { font-size: 1.5rem; font-weight: 700; color: #2563eb; margin-top: 4px; }
-  .charts-row canvas { max-height: 380px; }
+  .legend { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; font-size: 0.8rem; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+  .summary { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .summary-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 24px; text-align: center; min-width: 140px; }
+  .summary-card .label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+  .summary-card .value { font-size: 1.5rem; font-weight: 700; color: #3b82f6; margin-top: 4px; }
+  .card-table-wrap { overflow-x: auto; }
 </style>
 </head>
 <body>
 <h1>Rare Earth Element Prices</h1>
-<p class="subtitle">Export/Delivered Prices vs. China Domestic Ex-Works Prices (converted at 1 USD = 6.67 CNY) - Week of October 30, 2026</p>
-
-<div class="summary-row" id="summaryRow"></div>
-<div class="tabs" id="tabBar"></div>
+<p class="subtitle">Export/Delivered Prices vs. China Domestic Ex-Works Prices (converted at 1 USD = 6.67 CNY) - Week of November 30, 2026</p>
+<div class="summary" id="summaryRow"></div>
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Export/Delivered</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div> China Domestic</div>
+  <span><span class="legend-dot" style="background:#3b82f6"></span>Export/Delivered</span>
+  <span><span class="legend-dot" style="background:#f97316"></span>China Domestic</span>
 </div>
+<div id="tabBar" class="tabs"></div>
 <div class="charts-row">
   <div class="chart-container"><h3 id="expTitle"></h3><div class="chart-wrapper"><canvas id="expChart"></canvas></div></div>
   <div class="chart-container"><h3 id="domTitle"></h3><div class="chart-wrapper"><canvas id="domChart"></canvas></div></div>
 </div>
-<h2 style="font-size:1.1rem;margin-bottom:16px;color:#0f172a">Detailed Comparison Tables</h2>
 <div class="grid" id="tableGrid"></div>
-
 <script>
 const data = {
   "Cerium": {
@@ -66,31 +62,31 @@ const data = {
       {market:"Metal min 99.9% C 0.03% max fob China",unit:"$/kg",low:7.3,high:7.5,change:"nc"},
       {market:"Metal min 99% fob China",unit:"$/kg",low:5.8,high:6.3,change:"nc"},
       {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:2600,high:2750,change:"nc"},
-      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:3.1,high:3.5,change:"+0.050"},
+      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:3.1,high:3.5,change:"nc"},
     ],
     domestic: [
       {market:"Carbonate min 45% REO ex-works",unit:"$/t",low:900,high:975,change:"nc"},
       {market:"Metal min 99.9% C 0.03% max ex-works",unit:"$/t",low:6597,high:7046,change:"nc"},
       {market:"Metal min 99% ex-works",unit:"$/t",low:4198,high:4348,change:"nc"},
-      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:2024,high:2099,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:1949,high:2024,change:"nc"},
     ],
   },
   "Dysprosium": {
     export: [
-      {market:"Metal min 99% fob China",unit:"$/kg",low:320,high:340,change:"nc"},
-      {market:"Oxide min 99.5% fob China",unit:"$/kg",low:260,high:280,change:"nc"},
-      {market:"Oxide min 99.5% cif Europe",unit:"$/kg",low:4000,high:4500,change:"+250.000"},
-      {market:"Oxide min 99.5% ddp US",unit:"$/kg",low:3500,high:4500,change:"+500.000"},
+      {market:"Metal min 99% fob China",unit:"$/kg",low:390,high:410,change:"nc"},
+      {market:"Oxide min 99.5% fob China",unit:"$/kg",low:320,high:340,change:"-10.0"},
+      {market:"Oxide min 99.5% cif Europe",unit:"$/kg",low:4500,high:5100,change:"nc"},
+      {market:"Oxide min 99.5% ddp US",unit:"$/kg",low:4000,high:5000,change:"nc"},
     ],
     domestic: [
-      {market:"Metal min 99% ex-works",unit:"$/kg",low:266.1,high:269.1,change:"+0.7"},
-      {market:"Oxide min 99.5% ex-works",unit:"$/kg",low:214.4,high:215.9,change:"nc"},
+      {market:"Metal min 99% ex-works",unit:"$/kg",low:290.9,high:293.9,change:"-3.0"},
+      {market:"Oxide min 99.5% ex-works",unit:"$/kg",low:230.9,high:233.9,change:"-6.0"},
     ],
   },
   "Europium": {
     export: [
       {market:"Metal min 99.9% fob China",unit:"$/kg",low:270,high:280,change:"nc"},
-      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:32,high:42,change:"nc"},
+      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:35,high:50,change:"+5.500"},
     ],
     domestic: [
       {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:28.5,high:30.0,change:"nc"},
@@ -98,47 +94,47 @@ const data = {
   },
   "Erbium": {
     export: [
-      {market:"Oxide min 99.5% cif Europe",unit:"$/kg",low:140,high:150,change:"nc"},
+      {market:"Oxide min 99.5% cif Europe",unit:"$/kg",low:150,high:170,change:"+10.000"},
     ],
     domestic: [
-      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:104948,high:107946,change:"-1499"},
+      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:122939,high:127436,change:"+3748"},
     ],
   },
   "Ferro-dysprosium": {
     export: [
-      {market:"min 80% Dy fob China",unit:"$/kg",low:255,high:275,change:"nc"},
+      {market:"min 80% Dy fob China",unit:"$/kg",low:315,high:335,change:"-10.0"},
     ],
     domestic: [
-      {market:"min 80% Dy ex-works",unit:"$/kg",low:206.1,high:209.1,change:"+0.7"},
+      {market:"min 80% Dy ex-works",unit:"$/kg",low:223.4,high:226.4,change:"-3.0"},
     ],
   },
   "Ferro-gadolinium": {
     export: [
     ],
     domestic: [
-      {market:"min 75% Gd ex-works",unit:"$/t",low:24888,high:25337,change:"nc"},
+      {market:"min 75% Gd ex-works",unit:"$/t",low:25787,high:26387,change:"nc"},
     ],
   },
   "Gadolinium": {
     export: [
-      {market:"Metal min 99% fob China",unit:"$/kg",low:110,high:140,change:"nc"},
-      {market:"Oxide min 99.99% fob China",unit:"$/t",low:90000,high:110000,change:"nc"},
+      {market:"Metal min 99% fob China",unit:"$/kg",low:120,high:150,change:"nc"},
+      {market:"Oxide min 99.99% fob China",unit:"$/t",low:100000,high:120000,change:"nc"},
       {market:"Oxide min 99.999% fob China",unit:"$/t",low:120000,high:140000,change:"nc"},
-      {market:"Oxide 99.99-99.999% cif Europe",unit:"$/kg",low:2900,high:3100,change:"+300.000"},
-      {market:"Oxide 99.99-99.999% ddp US",unit:"$/kg",low:2900,high:3100,change:"+500.000"},
+      {market:"Oxide 99.99-99.999% cif Europe",unit:"$/kg",low:2900,high:3100,change:"nc"},
+      {market:"Oxide 99.99-99.999% ddp US",unit:"$/kg",low:2900,high:3100,change:"nc"},
     ],
     domestic: [
-      {market:"Metal min 99% ex-works",unit:"$/t",low:44978,high:47976,change:"nc"},
-      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:25787,high:26087,change:"nc"},
-      {market:"Oxide min 99.99% ex-works",unit:"$/t",low:30435,high:31934,change:"nc"},
+      {market:"Metal min 99% ex-works",unit:"$/t",low:47226,high:50225,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:26987,high:27436,change:"nc"},
+      {market:"Oxide min 99.99% ex-works",unit:"$/t",low:31184,high:32684,change:"nc"},
     ],
   },
   "Holmium": {
     export: [
-      {market:"Oxide min 99.5% fob China",unit:"$/t",low:110000,high:130000,change:"nc"},
+      {market:"Oxide min 99.5% fob China",unit:"$/t",low:125000,high:150000,change:"nc"},
     ],
     domestic: [
-      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:98351,high:99100,change:"nc"},
+      {market:"Oxide min 99.5% ex-works",unit:"$/t",low:104948,high:106447,change:"nc"},
     ],
   },
   "Lanthanum": {
@@ -161,7 +157,7 @@ const data = {
       {market:"Oxide min 99.99% fob China",unit:"$/kg",low:1050,high:1200,change:"nc"},
     ],
     domestic: [
-      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:779.6,high:809.6,change:"nc"},
+      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:772.1,high:794.6,change:"nc"},
     ],
   },
   "Mischmetal": {
@@ -176,39 +172,39 @@ const data = {
   },
   "Neodymium": {
     export: [
-      {market:"Metal min 99% fob China",unit:"$/kg",low:145,high:148,change:"nc"},
-      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:118000,high:121000,change:"nc"},
-      {market:"Metal 99% cif Europe",unit:"$/kg",low:146,high:150,change:"-3.500"},
-      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:110,high:125,change:"nc"},
+      {market:"Metal min 99% fob China",unit:"$/kg",low:145.5,high:148.5,change:"nc"},
+      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:117000,high:120000,change:"nc"},
+      {market:"Metal 99% cif Europe",unit:"$/kg",low:146,high:150,change:"nc"},
+      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:115,high:125,change:"nc"},
       {market:"Oxide 99.5-99.9% ddp US",unit:"$/kg",low:115,high:125,change:"nc"},
     ],
     domestic: [
-      {market:"Metal min 99% ex-works",unit:"$/t",low:138681,high:139430,change:"nc"},
-      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:112144,high:112744,change:"nc"},
+      {market:"Metal min 99% ex-works",unit:"$/t",low:138381,high:139130,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:110945,high:111694,change:"nc"},
     ],
   },
   "Praseodymium": {
     export: [
-      {market:"Metal min 99% fob China",unit:"$/kg",low:153,high:156,change:"nc"},
-      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:119000,high:122000,change:"nc"},
-      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:110,high:125,change:"nc"},
-      {market:"Oxide 99.5-99.9% ddp US",unit:"$/kg",low:113,high:120,change:"nc"},
+      {market:"Metal min 99% fob China",unit:"$/kg",low:151,high:154,change:"nc"},
+      {market:"Oxide 99.5-99.9% fob China",unit:"$/t",low:118000,high:121000,change:"nc"},
+      {market:"Oxide 99.5-99.9% cif Europe",unit:"$/kg",low:115,high:125,change:"nc"},
+      {market:"Oxide 99.5-99.9% ddp US",unit:"$/kg",low:120,high:125,change:"+6.000"},
     ],
     domestic: [
-      {market:"Metal min 99% ex-works",unit:"$/t",low:146927,high:148426,change:"nc"},
-      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:112894,high:113643,change:"nc"},
+      {market:"Metal min 99% ex-works",unit:"$/t",low:144978,high:146477,change:"nc"},
+      {market:"Oxide 99.5-99.9% ex-works",unit:"$/t",low:111694,high:112444,change:"nc"},
     ],
   },
   "PrNd": {
     export: [
-      {market:"Metal min 99% fob China",unit:"$/kg",low:132,high:134,change:"nc"},
-      {market:"Oxide min 99% fob China",unit:"$/t",low:108500,high:110500,change:"-500"},
+      {market:"Metal min 99% fob China",unit:"$/kg",low:135,high:137.5,change:"nc"},
+      {market:"Oxide min 99% fob China",unit:"$/t",low:112800,high:114800,change:"nc"},
       {market:"Oxide min 99% cif Europe",unit:"$/kg",low:110,high:120,change:"nc"},
       {market:"Oxide min 99% ddp US",unit:"$/kg",low:110,high:120,change:"nc"},
     ],
     domestic: [
-      {market:"Metal min 99% ex-works",unit:"$/t",low:129685,high:130435,change:"nc"},
-      {market:"Oxide min 99% ex-works",unit:"$/t",low:106447,high:106747,change:"-375"},
+      {market:"Metal min 99% ex-works",unit:"$/t",low:132684,high:134183,change:"nc"},
+      {market:"Oxide min 99% ex-works",unit:"$/t",low:109745,high:110045,change:"nc"},
     ],
   },
   "Samarium": {
@@ -223,34 +219,34 @@ const data = {
   },
   "Terbium": {
     export: [
-      {market:"Metal min 99.9% fob China",unit:"$/kg",low:1510,high:1540,change:"nc"},
-      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:1240,high:1270,change:"nc"},
-      {market:"Oxide min 99.99% cif Europe",unit:"$/kg",low:8000,high:9100,change:"+550.0"},
-      {market:"Oxide min 99.99% ddp US",unit:"$/kg",low:8000,high:9000,change:"+950.000"},
+      {market:"Metal min 99.9% fob China",unit:"$/kg",low:1530,high:1560,change:"nc"},
+      {market:"Oxide min 99.99% fob China",unit:"$/kg",low:1260,high:1290,change:"nc"},
+      {market:"Oxide min 99.99% cif Europe",unit:"$/kg",low:8000,high:10000,change:"nc"},
+      {market:"Oxide min 99.99% ddp US",unit:"$/kg",low:8000,high:10000,change:"+500.000"},
     ],
     domestic: [
-      {market:"Metal min 99.9% ex-works",unit:"$/kg",low:1169.4,high:1176.9,change:"nc"},
-      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:944.5,high:949,change:"nc"},
+      {market:"Metal min 99.9% ex-works",unit:"$/kg",low:1236.9,high:1244.4,change:"-7.5"},
+      {market:"Oxide min 99.99% ex-works",unit:"$/kg",low:997,high:1004.5,change:"-7.5"},
     ],
   },
   "Ytterbium": {
     export: [
-      {market:"Oxide min 99.99% fob China",unit:"$/t",low:45000,high:60000,change:"+6,500.0"},
+      {market:"Oxide min 99.99% fob China",unit:"$/t",low:45000,high:60000,change:"nc"},
     ],
     domestic: [
-      {market:"Oxide min 99.99% ex-works",unit:"$/t",low:22489,high:29985,change:"+8246"},
+      {market:"Oxide min 99.99% ex-works",unit:"$/t",low:22489,high:29985,change:"nc"},
     ],
   },
   "Yttrium": {
     export: [
       {market:"Metal min 99.9% fob China",unit:"$/kg",low:61,high:76,change:"nc"},
-      {market:"Oxide min 99.999% fob China",unit:"$/t",low:40000,high:55000,change:"nc"},
-      {market:"Oxide 99.999% cif Europe",unit:"$/kg",low:1000,high:1300,change:"nc"},
-      {market:"Oxide min 99.999% ddp US",unit:"$/kg",low:1000,high:1200,change:"nc"},
+      {market:"Oxide min 99.999% fob China",unit:"$/t",low:45000,high:60000,change:"nc"},
+      {market:"Oxide 99.999% cif Europe",unit:"$/kg",low:1100,high:1400,change:"nc"},
+      {market:"Oxide min 99.999% ddp US",unit:"$/kg",low:1000,high:1400,change:"+50.000"},
     ],
     domestic: [
       {market:"Metal min 99.9% ex-works",unit:"$/kg",low:39.7,high:42.7,change:"nc"},
-      {market:"Oxide min 99.999% ex-works",unit:"$/t",low:8996,high:9295,change:"nc"},
+      {market:"Oxide min 99.999% ex-works",unit:"$/t",low:9145,high:9445,change:"+150"},
     ],
   },
 };
